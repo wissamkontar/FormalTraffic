@@ -1,0 +1,61 @@
+name: Check the library
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the library
+        uses: leanprover/lean-action@v1
+
+      # A proof left unfinished with `sorry` only raises a warning, so the build can pass with one.
+      # This step fails if a declaration of the library uses `sorry` or an axiom other than the
+      # three standard axioms of Lean.
+      - name: Check that every proof is complete and uses only the standard axioms
+        run: |
+          lake env lean --stdin <<'EOF'
+          import FormalTraffic.Theorems
+
+          open Lean Elab Command
+
+          run_cmd do
+            let env ← getEnv
+            let standard := [``propext, ``Classical.choice, ``Quot.sound]
+            let mut found : Array MessageData := #[]
+            for module in [`FormalTraffic, `FormalTraffic.Theorems] do
+              let some idx := env.getModuleIdx? module | throwError m!"module {module} not found"
+              for name in env.header.moduleData[idx.toNat]!.constNames do
+                for ax in ← collectAxioms name do
+                  unless standard.contains ax do
+                    found := found.push m!"{name} uses {ax}"
+            unless found.isEmpty do
+              throwError (MessageData.joinSep found.toList "\n")
+            logInfo "No declaration of the library uses sorry or an axiom other than the three standard axioms."
+          EOF
+
+      # The examples are not part of the library. Lean must accept them without a message, and they
+      # must use only the three standard axioms.
+      - name: Check the examples
+        run: |
+          check='
+          open Lean Elab Command in
+          run_cmd do
+            for (name, _) in (← getEnv).constants.map₂.toList do
+              for ax in ← collectAxioms name do
+                unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+                  throwError m!"{name} uses {ax}"'
+          for f in examples/*.lean; do
+            out="$(printf '%s\n%s\n' "$(cat "$f")" "$check" | lake env lean --stdin 2>&1)" ||
+              { echo "$f:"; echo "$out"; exit 1; }
+            if [ -n "$out" ]; then echo "$f:"; echo "$out"; exit 1; fi
+          done

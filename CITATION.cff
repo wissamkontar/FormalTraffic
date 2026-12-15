@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use FormalTraffic, please cite it as below."
+title: "FormalTraffic: Formalizing the Fundamentals of Traffic Flow Theory"
+type: software
+authors:
+  - given-names: Wissam
+    family-names: Kontar
+    affiliation: "Department of Civil and Environmental Engineering, University of Nebraska–Lincoln"
+abstract: >-
+  FormalTraffic states the concepts of traffic flow theory as definitions, and its results as
+  theorems, in the Lean 4 proof assistant. It uses the mathematical library Mathlib.
+keywords:
+  - traffic flow theory
+  - formal verification
+  - Lean 4
+  - Mathlib
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: "FormalTraffic: Formalizing the Fundamentals of Traffic Flow Theory"
+  authors:
+    - given-names: Wissam
+      family-names: Kontar
+  year: 2026
+  notes: Manuscript

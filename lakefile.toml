@@ -1,0 +1,14 @@
+name = "FormalTraffic"
+defaultTargets = ["FormalTraffic"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+# Two files: FormalTraffic.lean (definitions) and FormalTraffic/Theorems.lean (theorems
+# about them).
+[[lean_lib]]
+name = "FormalTraffic"
+roots = ["FormalTraffic", "FormalTraffic.Theorems"]
