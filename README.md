@@ -79,5 +79,4 @@ A paper that describes the library is in preparation. Until then, please cite:
 
 ## License
 
-Copyright 2026 Wissam Kontar and the contributors to FormalTraffic. Released under the
-[Apache 2.0 license](LICENSE).
+Released under the [Apache 2.0 license](LICENSE).

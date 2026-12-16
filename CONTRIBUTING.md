@@ -1,7 +1,6 @@
 # Contributing to FormalTraffic
 
-FormalTraffic is meant to be corrected and extended. This page gives the rules for a
-contribution. They hold whether the Lean code is written by a person or with an AI assistant.
+FormalTraffic is meant to be corrected and extended. 
 
 ## What is welcome
 
@@ -56,14 +55,10 @@ states it as a hypothesis.
 
 ## How a contribution is checked
 
-Keep a pull request small: one definition with the theorems that test it, or a few theorems on
-one concept. Say which source each definition follows.
-
 Lean checks the proofs. Lean cannot check that a definition says what traffic researchers mean
 by the concept, so a person compares each new definition with its source before it enters the
 library.
 
 ## License
 
-The Lean code is released under the [Apache 2.0 license](LICENSE). You keep the copyright of what
-you contribute, and by opening a pull request you agree to release it under the same license.
+The Lean code is released under the [Apache 2.0 license](LICENSE).
