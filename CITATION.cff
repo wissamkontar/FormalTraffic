@@ -16,10 +16,15 @@ keywords:
   - Mathlib
 license: Apache-2.0
 preferred-citation:
-  type: unpublished
+  type: article
   title: "FormalTraffic: Formalizing the Fundamentals of Traffic Flow Theory"
   authors:
     - given-names: Wissam
       family-names: Kontar
   year: 2026
-  notes: Manuscript
+  journal: "arXiv preprint arXiv:2612.25641"
+  url: "https://arxiv.org/abs/2612.25641"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.25641"
+      description: The arXiv preprint

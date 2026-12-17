@@ -6,6 +6,8 @@ FormalTraffic is a library of traffic flow theory written in the [Lean 4](https:
 proof assistant. It states the concepts of the theory as definitions and its results as theorems,
 and Lean checks every proof. It is meant to be corrected and extended by the community.
 
+The library is described in the paper [arXiv:2612.25641](https://arxiv.org/abs/2612.25641).
+
 ## What the library holds
 
 | Layer | What it holds |
@@ -66,14 +68,17 @@ definition and its description before you rely on it.
 
 ## Citing
 
-A paper that describes the library is in preparation. Until then, please cite:
+If you use the library, please cite the paper:
 
 ```bibtex
-@unpublished{kontar2026formaltraffic,
+@misc{kontar2026formaltraffic,
   author = {Kontar, Wissam},
   title  = {{FormalTraffic}: Formalizing the Fundamentals of Traffic Flow Theory},
   year   = {2026},
-  note   = {Manuscript}
+  eprint = {2612.25641},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url    = {https://arxiv.org/abs/2612.25641}
 }
 ```
 
